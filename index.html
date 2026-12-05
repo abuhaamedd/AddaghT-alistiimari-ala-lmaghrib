@@ -1,0 +1,690 @@
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الضغط الاستعماري على المغرب ونظام الحماية 1912م</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#1a1410;
+    --bg-warm:#2d2218;
+    --gold:#d4a017;
+    --gold-light:#f0c040;
+    --green:#1d6b3a;
+    --green-deep:#0f3d22;
+    --red:#a8281f;
+    --cream:#f5ecd7;
+    --sand:#c9a86b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Cairo',sans-serif;
+    background:radial-gradient(ellipse at top,var(--bg-warm),var(--bg-deep) 70%);
+    color:var(--cream);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .display-font{font-family:'Amiri',serif}
+  
+  /* Moroccan pattern background */
+  .pattern-bg{
+    position:fixed;inset:0;z-index:0;opacity:.08;pointer-events:none;
+    background-image:
+      repeating-linear-gradient(45deg,transparent,transparent 35px,rgba(212,160,23,.3) 35px,rgba(212,160,23,.3) 70px),
+      repeating-linear-gradient(-45deg,transparent,transparent 35px,rgba(29,107,58,.2) 35px,rgba(29,107,58,.2) 70px);
+  }
+  .stars{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+  }
+  .star{
+    position:absolute;width:3px;height:3px;background:var(--gold-light);
+    border-radius:50%;box-shadow:0 0 6px var(--gold-light);
+    animation:twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+  
+  .screen{display:none;animation:fadeIn .8s ease}
+  .screen.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  
+  .glass{
+    background:linear-gradient(145deg,rgba(245,236,215,.06),rgba(245,236,215,.02));
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(212,160,23,.25);
+    border-radius:24px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  
+  .btn-primary{
+    background:linear-gradient(135deg,var(--gold),#b8860b);
+    color:#1a1410;font-weight:700;
+    padding:14px 36px;border-radius:50px;
+    border:2px solid var(--gold-light);
+    box-shadow:0 8px 24px rgba(212,160,23,.4),inset 0 1px 0 rgba(255,255,255,.4);
+    cursor:pointer;transition:all .3s;
+    font-size:18px;letter-spacing:.5px;
+  }
+  .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 32px rgba(212,160,23,.6)}
+  .btn-primary:active{transform:translateY(0) scale(.98)}
+  
+  .btn-ghost{
+    background:rgba(245,236,215,.05);
+    border:1px solid rgba(212,160,23,.4);
+    color:var(--cream);padding:10px 24px;border-radius:50px;
+    cursor:pointer;transition:all .25s;font-weight:600;
+  }
+  .btn-ghost:hover{background:rgba(212,160,23,.15);border-color:var(--gold)}
+  
+  .title-glow{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--red));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 20px rgba(212,160,23,.4));
+  }
+  
+  .quiz-option{
+    background:rgba(245,236,215,.04);
+    border:2px solid rgba(212,160,23,.2);
+    padding:18px 22px;border-radius:16px;
+    cursor:pointer;transition:all .25s;
+    text-align:right;font-size:17px;line-height:1.6;
+    position:relative;overflow:hidden;
+  }
+  .quiz-option:hover:not(.locked){
+    background:rgba(212,160,23,.12);
+    border-color:var(--gold);
+    transform:translateX(-6px);
+  }
+  .quiz-option.correct{
+    background:linear-gradient(135deg,rgba(29,107,58,.4),rgba(15,61,34,.3));
+    border-color:#4cd07a;animation:correctPulse .6s;
+  }
+  .quiz-option.wrong{
+    background:linear-gradient(135deg,rgba(168,40,31,.4),rgba(80,20,15,.3));
+    border-color:#ff6b5b;animation:shake .4s;
+  }
+  .quiz-option.locked{cursor:not-allowed}
+  @keyframes correctPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  
+  .progress-bar{
+    height:8px;background:rgba(245,236,215,.1);
+    border-radius:50px;overflow:hidden;position:relative;
+  }
+  .progress-fill{
+    height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    border-radius:50px;transition:width .6s cubic-bezier(.4,0,.2,1);
+    box-shadow:0 0 12px var(--gold);
+  }
+  
+  .story-card{
+    background:linear-gradient(145deg,rgba(245,236,215,.08),rgba(212,160,23,.04));
+    border:1px solid rgba(212,160,23,.3);
+    border-radius:20px;padding:28px;
+    box-shadow:0 12px 40px rgba(0,0,0,.4);
+    position:relative;
+  }
+  .story-card::before{
+    content:'';position:absolute;top:0;right:0;left:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--red),var(--green));
+    border-radius:20px 20px 0 0;
+  }
+  
+  .timeline-dot{
+    width:48px;height:48px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--red));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;color:#1a1410;
+    box-shadow:0 0 20px rgba(212,160,23,.5);
+    flex-shrink:0;
+  }
+  
+  .badge{
+    display:inline-block;padding:4px 14px;border-radius:50px;
+    font-size:13px;font-weight:700;letter-spacing:.5px;
+  }
+  .badge-gold{background:rgba(212,160,23,.2);color:var(--gold-light);border:1px solid var(--gold)}
+  .badge-green{background:rgba(29,107,58,.2);color:#5cd67e;border:1px solid var(--green)}
+  .badge-red{background:rgba(168,40,31,.2);color:#ff8a7a;border:1px solid var(--red)}
+  
+  .starz-three{font-size:28px}
+  
+  .toast{
+    position:fixed;top:20px;left:50%;transform:translateX(-50%);
+    padding:14px 28px;border-radius:50px;font-weight:700;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:#1a1410;box-shadow:0 12px 32px rgba(0,0,0,.4);
+    z-index:1000;opacity:0;pointer-events:none;
+    transition:opacity .4s,transform .4s;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  
+  .floating-icon{
+    display:inline-block;animation:float 3s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  
+  .zellige{
+    background-image:
+      radial-gradient(circle at 50% 50%,rgba(212,160,23,.15) 0,transparent 30%),
+      radial-gradient(circle at 0% 100%,rgba(29,107,58,.1) 0,transparent 40%),
+      radial-gradient(circle at 100% 0%,rgba(168,40,31,.1) 0,transparent 40%);
+  }
+  
+  .result-card{
+    background:linear-gradient(145deg,rgba(245,236,215,.1),rgba(212,160,23,.05));
+    border:2px solid var(--gold);
+    border-radius:24px;padding:32px;
+    box-shadow:0 0 60px rgba(212,160,23,.3);
+  }
+  
+  @media (max-width:640px){
+    .story-card{padding:20px}
+    .quiz-option{padding:14px 16px;font-size:15px}
+    .btn-primary{padding:12px 28px;font-size:16px}
+  }
+  
+  .scrollbar::-webkit-scrollbar{width:8px}
+  .scrollbar::-webkit-scrollbar-track{background:rgba(0,0,0,.2);border-radius:50px}
+  .scrollbar::-webkit-scrollbar-thumb{background:var(--gold);border-radius:50px}
+</style>
+</head>
+<body>
+<div class="pattern-bg"></div>
+<div class="stars" id="stars"></div>
+<div class="toast" id="toast"></div>
+
+<div class="container mx-auto px-4 py-6 max-w-4xl relative z-10">
+
+<!-- ============ START SCREEN ============ -->
+<section class="screen active" id="screen-start">
+  <div class="glass zellige p-8 md:p-12 mt-6 text-center">
+    <div class="floating-icon text-6xl mb-4">🏛️</div>
+    <div class="badge badge-gold mb-3">درس تاريخي تفاعلي · السنة الثالثة إعدادي</div>
+    <h1 class="display-font text-4xl md:text-6xl font-bold title-glow mb-3 leading-tight">
+      الضغط الاستعماري على المغرب
+    </h1>
+    <h2 class="display-font text-2xl md:text-3xl text-cream mb-6" style="color:var(--cream)">
+      ونظام الحماية <span style="color:var(--gold)">1912م</span>
+    </h2>
+    <p class="text-lg md:text-xl mb-8 leading-relaxed" style="color:var(--sand)">
+      رحلة تفاعلية عبر التاريخ المغربي · تعرّف على الأسباب والمحطات والنتائج · اختبر معلوماتك
+    </p>
+    
+    <div class="grid grid-cols-3 gap-3 md:gap-4 max-w-lg mx-auto mb-8">
+      <div class="glass p-3 md:p-4">
+        <div class="text-3xl mb-1">📖</div>
+        <div class="text-xs md:text-sm font-bold" style="color:var(--gold-light)">٤ محطات</div>
+        <div class="text-xs" style="color:var(--sand)">درس متكامل</div>
+      </div>
+      <div class="glass p-3 md:p-4">
+        <div class="text-3xl mb-1">❓</div>
+        <div class="text-xs md:text-sm font-bold" style="color:var(--gold-light)">١٠ أسئلة</div>
+        <div class="text-xs" style="color:var(--sand)">اختبارات متنوعة</div>
+      </div>
+      <div class="glass p-3 md:p-4">
+        <div class="text-3xl mb-1">🏆</div>
+        <div class="text-xs md:text-sm font-bold" style="color:var(--gold-light)">نقاط</div>
+        <div class="text-xs" style="color:var(--sand)">نظام تنافسي</div>
+      </div>
+    </div>
+    
+    <button class="btn-primary" onclick="startGame()">ابدأ الرحلة التاريخية ←</button>
+    
+    <div class="mt-8 text-sm" style="color:var(--sand)">
+      💡 استعن بالدرس قبل الإجابة على الأسئلة
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON SCREEN ============ -->
+<section class="screen" id="screen-lesson">
+  <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
+    <div class="flex items-center gap-3">
+      <button class="btn-ghost text-sm" onclick="goToStart()">← رجوع</button>
+      <span class="badge badge-gold" id="lessonStage">المحطة ١ من ٤</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="badge badge-green">⭐ <span id="scoreDisplay">0</span> نقطة</div>
+    </div>
+  </div>
+  
+  <div class="progress-bar mb-6"><div class="progress-fill" id="lessonProgress" style="width:25%"></div></div>
+  
+  <div id="lessonContent"></div>
+  
+  <div class="flex justify-between items-center mt-6 gap-3">
+    <button class="btn-ghost" id="prevBtn" onclick="prevLesson()" style="visibility:hidden">السابق →</button>
+    <button class="btn-primary" id="nextBtn" onclick="nextLesson()">التالي ←</button>
+  </div>
+</section>
+
+<!-- ============ QUIZ SCREEN ============ -->
+<section class="screen" id="screen-quiz">
+  <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
+    <div class="flex items-center gap-3">
+      <button class="btn-ghost text-sm" onclick="confirmExit()">← خروج</button>
+      <span class="badge badge-red" id="quizCounter">سؤال ١ / ١٠</span>
+    </div>
+    <div class="badge badge-green">⭐ <span id="quizScore">0</span> نقطة</div>
+  </div>
+  
+  <div class="progress-bar mb-6"><div class="progress-fill" id="quizProgress" style="width:0%"></div></div>
+  
+  <div class="story-card mb-5">
+    <div class="flex items-start gap-4">
+      <div class="timeline-dot" id="quizIcon">١</div>
+      <div class="flex-1">
+        <div class="text-xs mb-2" style="color:var(--gold-light)">⚡ اختبار سريع</div>
+        <h3 class="display-font text-xl md:text-2xl font-bold leading-relaxed" id="quizQuestion" style="color:var(--cream)"></h3>
+      </div>
+    </div>
+  </div>
+  
+  <div class="grid gap-3" id="quizOptions"></div>
+  
+  <div class="glass p-4 mt-5 hidden" id="quizFeedback">
+    <div class="flex items-start gap-3">
+      <div class="text-3xl" id="feedbackIcon">✅</div>
+      <div>
+        <div class="font-bold mb-1" id="feedbackTitle" style="color:var(--gold-light)"></div>
+        <p class="text-sm leading-relaxed" id="feedbackText" style="color:var(--cream)"></p>
+      </div>
+    </div>
+    <button class="btn-primary mt-4" id="nextQuestionBtn" onclick="nextQuestion()">السؤال التالي ←</button>
+  </div>
+</section>
+
+<!-- ============ RESULT SCREEN ============ -->
+<section class="screen" id="screen-result">
+  <div class="result-card text-center mt-6">
+    <div class="text-6xl mb-3" id="resultEmoji">🏆</div>
+    <h2 class="display-font text-3xl md:text-4xl title-glow mb-2 font-bold">انتهت الرحلة!</h2>
+    <p class="mb-6" style="color:var(--sand)">لقد أكملت الدرس بنجاح</p>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div class="glass p-4">
+        <div class="text-3xl font-bold" style="color:var(--gold-light)" id="finalScore">0</div>
+        <div class="text-xs" style="color:var(--sand)">النقاط النهائية</div>
+      </div>
+      <div class="glass p-4">
+        <div class="text-3xl font-bold" style="color:var(--gold-light)" id="correctCount">0</div>
+        <div class="text-xs" style="color:var(--sand)">إجابات صحيحة</div>
+      </div>
+      <div class="glass p-4">
+        <div class="text-3xl font-bold" style="color:var(--gold-light)" id="totalCount">10</div>
+        <div class="text-xs" style="color:var(--sand)">مجموع الأسئلة</div>
+      </div>
+      <div class="glass p-4">
+        <div class="text-3xl font-bold" style="color:var(--gold-light)" id="percentage">0%</div>
+        <div class="text-xs" style="color:var(--sand)">نسبة النجاح</div>
+      </div>
+    </div>
+    
+    <div class="glass p-5 mb-6">
+      <div class="display-font text-xl font-bold mb-2" id="resultTitle" style="color:var(--gold-light)"></div>
+      <p id="resultMessage" style="color:var(--cream)"></p>
+    </div>
+    
+    <div class="flex gap-3 justify-center flex-wrap">
+      <button class="btn-primary" onclick="restartGame()">إعادة المحاولة ↻</button>
+      <button class="btn-ghost" onclick="reviewLesson()">📖 مراجعة الدرس</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+// ============ AUDIO ENGINE ============
+let audioCtx;
+function initAudio(){
+  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+}
+function playTone(freq,duration,type='sine',vol=.15){
+  if(!audioCtx) return;
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(vol,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start();o.stop(audioCtx.currentTime+duration);
+}
+function sfxCorrect(){
+  playTone(523,.1);setTimeout(()=>playTone(659,.1),80);setTimeout(()=>playTone(784,.2),160);
+}
+function sfxWrong(){playTone(180,.15,'sawtooth',.12);setTimeout(()=>playTone(120,.25,'sawtooth',.12),100);}
+function sfxClick(){playTone(440,.05,'square',.08);}
+function sfxStart(){playTone(330,.1);setTimeout(()=>playTone(440,.1),100);setTimeout(()=>playTone(554,.15),200);setTimeout(()=>playTone(659,.25),300);}
+function sfxFinish(){
+  const notes=[523,659,784,1047];
+  notes.forEach((n,i)=>setTimeout(()=>playTone(n,.3,'triangle',.2),i*150));
+}
+
+// ============ STARS ============
+const starsContainer=document.getElementById('stars');
+for(let i=0;i<40;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*3+'s';
+  starsContainer.appendChild(s);
+}
+
+// ============ LESSON DATA ============
+const lessons=[
+  {
+    stage:"المحطة الأولى",
+    icon:"🌍",
+    title:"الأطماع الاستعمارية في المغرب",
+    intro:"لماذا طمعت القوى الأوروبية في المغرب؟",
+    content:`
+      <p class="mb-3">بعد الثورة الصناعية في أوروبا، سعت الدول الكبرى إلى البحث عن <strong style="color:var(--gold-light)">أسواق جديدة</strong> ومصادر للمواد الأولية. وكان المغرب يقع ضمن اهتماماتها بسبب:</p>
+      <ul class="space-y-2 mr-2">
+        <li class="flex gap-2"><span style="color:var(--gold)">◆</span><span><strong>موقعه الاستراتيجي</strong> المتميز عند باب المتوسط (مضيق جبل طارق) ورأسه القريب من أوروبا.</span></li>
+        <li class="flex gap-2"><span style="color:var(--gold)">◆</span><span><strong>ثرواته الطبيعية</strong> المتنوعة: الفلاحة، المعادن، السمك...</span></li>
+        <li class="flex gap-2"><span style="color:var(--gold)">◆</span><span><strong>ضعف الدولة العلوية</strong> في تلك الفترة وتناحر القوى الكبرى حوله (ألمانيا، إنجلترا، إسبانيا، فرنسا).</span></li>
+      </ul>
+      <div class="glass mt-4 p-3" style="border-right:3px solid var(--gold)">
+        💡 <strong>ملاحظة:</strong> مؤتمر الجزيرة الخضراء 1906م (مدريد) كان من أبرز محطات الضغط الأوروبي على المغرب، حيث فرضت الدول الأوروبية على المغرب إصلاحات تحت إشرافها.
+      </div>
+    `
+  },
+  {
+    stage:"المحطة الثانية",
+    icon:"⚔️",
+    title:"أزمة المغرب والتدخل الأجنبي",
+    intro:"كيف تصاعدت الأزمات بين الدول حول المغرب؟",
+    content:`
+      <p class="mb-3">عرف المغرب بداية القرن 20 عدة <strong style="color:var(--gold-light)">أزمات دولية</strong> بسبب تنافس القوى الأوروبية:</p>
+      <div class="space-y-3">
+        <div class="glass p-3">
+          <div class="font-bold mb-1" style="color:var(--gold-light)">📌 أزمة 1905م (طنجة)</div>
+          <p class="text-sm">زيارة الإمبراطور الألماني <strong>غليوم الثاني</strong> إلى طنجة دعماً لاستقلال المغرب، مما أغضب فرنسا.</p>
+        </div>
+        <div class="glass p-3">
+          <div class="font-bold mb-1" style="color:var(--gold-light)">📌 أزمة 1911م (أكادير)</div>
+          <p class="text-sm">إرسال ألمانيا لمدفعية إلى أكادير بحجة حماية رعاياها، فتأزمت العلاقة مع فرنسا، وانتهت باتفاقية تنازل فرنسا لألمانيا عن جزء من الكونغو مقابل حريتها في المغرب.</p>
+        </div>
+      </div>
+      <div class="glass mt-4 p-3" style="border-right:3px solid var(--red)">
+        ⚔️ <strong>النتيجة:</strong> حصلت فرنسا على موافقة الدول الكبرى للتدخل في المغرب، فاستعدت لفرض نظام الحماية.
+      </div>
+    `
+  },
+  {
+    stage:"المحطة الثالثة",
+    icon:"📜",
+    title:"نظام الحماية 1912م",
+    intro:"كيف وقع المغرب تحت الحماية الفرنسية؟",
+    content:`
+      <p class="mb-3">على إثر الأزمات المتتالية، اغتنمت فرنسا <strong style="color:var(--gold-light)">الظروف الداخلية</strong> بالمغرب (الثورات، القبائل المتمردة، حصار فاس) لتتدخل عسكرياً، ثم:</p>
+      <ul class="space-y-2 mr-2 mb-4">
+        <li class="flex gap-2"><span style="color:var(--red)">◆</span><span>دخول الجيش الفرنسي إلى <strong>فاس</strong> سنة 1911م تحت ذريعة مساعدة السلطان.</span></li>
+        <li class="flex gap-2"><span style="color:var(--red)">◆</span><span>إرغام السلطان <strong>عبد الحفيظ</strong> على التنازل عن العرش لصالح أخيه <strong>يوسف بن الحسن</strong>.</span></li>
+      </ul>
+      <div class="glass p-4" style="border:2px solid var(--gold)">
+        <div class="text-center mb-2">
+          <div class="badge badge-red mb-2">📅 30 مارس 1912م</div>
+          <div class="display-font text-xl font-bold" style="color:var(--gold-light)">توقيع معاهدة الحماية بفاس</div>
+        </div>
+        <p class="text-sm text-center mb-2">بين السلطان يوسف بن الحسن والمقيم العام الفرنسي <strong>هوبير ليوطي</strong></p>
+      </div>
+      <p class="mt-4 text-sm">قامت معاهدة الحماية على <strong>ستة فصول</strong> تتنازل فيها الدولة المغربية عن سيادتها لصالح فرنسا، مع الإبقاء على السلطان رمزياً.</p>
+    `
+  },
+  {
+    stage:"المحطة الرابعة",
+    icon:"🗂️",
+    title:"بنية نظام الحماية ونتائجه",
+    intro:"كيف نظّمت فرنسا احتلالها للمغرب؟",
+    content:`
+      <p class="mb-3">قام نظام الحماية على إدارة فرنسية موازية، تتمثل في:</p>
+      <div class="grid md:grid-cols-2 gap-3 mb-4">
+        <div class="glass p-3">
+          <div class="font-bold mb-1" style="color:var(--gold-light)">🏛️ الإدارة المركزية</div>
+          <p class="text-sm">المقيم العام الفرنسي بالرباط (يمثل فرنسا ويحكم فعلياً)، ووزراء مغاربة بدون سلطة.</p>
+        </div>
+        <div class="glass p-3">
+          <div class="font-bold mb-1" style="color:var(--gold-light)">🗺️ الإدارة الإقليمية</div>
+          <p class="text-sm">مراقبون مدنيون وعسكريون يراقبون الأقاليم، ويساعدهم أعيان مغاربة (القياد).</p>
+        </div>
+      </div>
+      <p class="mb-3"><strong style="color:var(--gold-light)">التقسيم:</strong> حصلت فرنسا على وسط المغرب، وأسبانيا على الشمال (الريف) والجنوب، ووضعت طنجة تحت <strong>الإدارة الدولية</strong>.</p>
+      <div class="glass p-3" style="border-right:3px solid var(--green)">
+        🇲🇦 <strong>النتائج:</strong> فقد المغرب سيادته الوطنية، وانطلقت المقاومة المسلحة في عدة مناطق (الريف، الأطلس...) رفضاً للحماية.
+      </div>
+    `
+  }
+];
+
+// ============ QUIZ DATA ============
+const quiz=[
+  {q:"ما هو المؤتمر الذي عُقد سنة 1906م وفرض إصلاحات على المغرب تحت إشراف دولي؟",o:["مؤتمر مدريد (الجزيرة الخضراء)","مؤتمر برلين","مؤتمر طنجة","مؤتمر فاس"],a:0,
+   explain:"عُقد مؤتمر مدريد (الجزيرة الخضراء) سنة 1906م بحضور 12 دولة، وفرض على المغرب إصلاحات تحت إشراف دولي لتسهيل التدخل الأجنبي."},
+  {q:"من هو الإمبراطور الألماني الذي زار طنجة سنة 1905م؟",o:["نابليون الثالث","غليوم الثاني","بسمارك","هتلر"],a:1,
+   explain:"زار الإمبراطور الألماني غليوم الثاني طنجة سنة 1905م دعماً ظاهرياً لاستقلال المغرب، وهو ما عُرف بأزمة طنجة."},
+  {q:"ما هي المدينة التي شهدت أزمة دولية سنة 1911م بسبب إرسال ألمانيا مدفعية إليها؟",o:["طنجة","الدار البيضاء","أكادير","فاس"],a:2,
+   explain:"أزمة أكادير 1911م: أرسلت ألمانيا مدفعية إلى أكادير بحجة حماية رعاياها، وانتهت باتفاق فرنسي-ألماني حول الكونغو مقابل حرة فرنسا في المغرب."},
+  {q:"ما هو التاريخ الرسمي لتوقيع معاهدة الحماية على المغرب؟",o:["12 دجنبر 1911م","30 مارس 1912م","15 غشت 1912م","1 يناير 1913م"],a:1,
+   explain:"وقّعت معاهدة الحماية بفاس يوم 30 مارس 1912م بين السلطان يوسف بن الحسن والمقيم العام الفرنسي هوبير ليوطي."},
+  {q:"من هو السلطان الذي وُقّعت معاهدة الحماية في عهده؟",o:["عبد الحفيظ","مولاي عبد العزيز","يوسف بن الحسن","محمد بن عبد الله"],a:2,
+   explain:"وقع السلطان يوسف بن الحسن معاهدة الحماية سنة 1912م، بعد إرغام أخيه عبد الحفيظ على التنازل عن العرش."},
+  {q:"من هو المقيم العام الفرنسي الأول بالمغرب بعد توقيع الحماية؟",o:["ليوطي (هوبير ليوطي)","بول كامبون","مارسيا لينوار","أوجين رينو"],a:0,
+   explain:"كان هوبير ليوطي أول مقيم عام فرنسي بالمغرب، وهو من نظّم الإدارة الفرنسية وعمل على تجزيء البلاد إدارياً."},
+  {q:"كم عدد فصول معاهدة الحماية سنة 1912م؟",o:["أربعة فصول","خمسة فصول","ستة فصول","سبعة فصول"],a:2,
+   explain:"تكونت معاهدة الحماية من ستة فصول، تتضمن تنازل المغرب عن سيادته لصالح فرنسا مع الإبقاء على السلطان رمزياً."},
+  {q:"ما هي المدينة التي وُضعت تحت الإدارة الدولية بعد الحماية؟",o:["طنجة","وجدة","تطوان","مكناس"],a:0,
+   explain:"وُضعت مدينة طنجة تحت الإدارة الدولية (1923م) بسبب موقعها الاستراتيجي، بينما احتلت فرنسا الوسط وأسبانيا الشمال والجنوب."},
+  {q:"ما هو السبب الرئيسي للأطماع الاستعمارية في المغرب؟",o:["قوة الجيش المغربي","موقعه الاستراتيجي وثرواته","العدد الكبير للسكان","موقع ديني مقدس"],a:1,
+   explain:"موقع المغرب الاستراتيجي عند باب المتوسط وثرواته الطبيعية المتنوعة جعلته هدفاً للأطماع الأوروبية منذ القرن 19."},
+  {q:"من هي الدولة التي حصلت على شمال المغرب (الريف) والجنوب بعد الحماية؟",o:["إنجلترا","ألمانيا","إسبانيا","إيطاليا"],a:2,
+   explain:"حصلت إسبانيا على شمال المغرب (منطقة الريف) والجنوب (إفني، طرفاية)، فيما احتلت فرنسا وسط المغرب ووضعت طنجة تحت الإدارة الدولية."}
+];
+
+// ============ GAME STATE ============
+let currentLesson=0,currentQuiz=0,score=0,correctAnswers=0,answered=false;
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ============ LESSON FLOW ============
+function startGame(){
+  initAudio();sfxStart();
+  currentLesson=0;score=0;
+  document.getElementById('scoreDisplay').textContent=score;
+  renderLesson();
+  showScreen('screen-lesson');
+}
+
+function goToStart(){
+  sfxClick();
+  showScreen('screen-start');
+}
+
+function renderLesson(){
+  const l=lessons[currentLesson];
+  document.getElementById('lessonStage').textContent=`المحطة ${toArabic(currentLesson+1)} من ٤`;
+  document.getElementById('lessonProgress').style.width=((currentLesson+1)/lessons.length*100)+'%';
+  document.getElementById('lessonContent').innerHTML=`
+    <div class="story-card mb-4">
+      <div class="flex items-start gap-4 mb-4">
+        <div class="timeline-dot" style="font-size:22px">${l.icon}</div>
+        <div class="flex-1">
+          <div class="text-sm mb-1" style="color:var(--gold-light)">${l.stage}</div>
+          <h2 class="display-font text-2xl md:text-3xl font-bold" style="color:var(--cream)">${l.title}</h2>
+          <p class="text-sm mt-1" style="color:var(--sand)">${l.intro}</p>
+        </div>
+      </div>
+      <div class="leading-relaxed text-base md:text-lg" style="color:var(--cream)">${l.content}</div>
+    </div>
+  `;
+  document.getElementById('prevBtn').style.visibility = currentLesson>0 ? 'visible':'hidden';
+  const nextBtn=document.getElementById('nextBtn');
+  if(currentLesson===lessons.length-1){
+    nextBtn.textContent='الانتقال للاختبار ✦';
+    nextBtn.style.background='linear-gradient(135deg,var(--red),#7a1f15)';
+  } else {
+    nextBtn.textContent='التالي ←';
+    nextBtn.style.background='';
+  }
+}
+
+function nextLesson(){
+  initAudio();sfxClick();
+  if(currentLesson<lessons.length-1){
+    currentLesson++;renderLesson();
+  } else {
+    score+=10; // bonus for completing lessons
+    document.getElementById('scoreDisplay').textContent=score;
+    showToast('+10 نقاط لإكمال الدرس');
+    startQuiz();
+  }
+}
+
+function prevLesson(){
+  sfxClick();
+  if(currentLesson>0){currentLesson--;renderLesson();}
+}
+
+// ============ QUIZ FLOW ============
+function startQuiz(){
+  currentQuiz=0;score=score;
+  document.getElementById('quizScore').textContent=score;
+  renderQuiz();
+  showScreen('screen-quiz');
+}
+
+function renderQuiz(){
+  answered=false;
+  const q=quiz[currentQuiz];
+  document.getElementById('quizCounter').textContent=`سؤال ${toArabic(currentQuiz+1)} / ${toArabic(quiz.length)}`;
+  document.getElementById('quizProgress').style.width=((currentQuiz)/quiz.length*100)+'%';
+  document.getElementById('quizIcon').textContent=toArabic(currentQuiz+1);
+  document.getElementById('quizQuestion').textContent=q.q;
+  
+  const optionsHTML=q.o.map((opt,i)=>`
+    <div class="quiz-option" data-index="${i}" onclick="answerQuiz(${i})">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0" style="background:rgba(212,160,23,.15);color:var(--gold-light);border:1px solid var(--gold)">${['أ','ب','ج','د'][i]}</div>
+        <div class="flex-1">${opt}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('quizOptions').innerHTML=optionsHTML;
+  document.getElementById('quizFeedback').classList.add('hidden');
+}
+
+function answerQuiz(idx){
+  if(answered) return;
+  answered=true;
+  const q=quiz[currentQuiz];
+  const options=document.querySelectorAll('.quiz-option');
+  options.forEach(o=>o.classList.add('locked'));
+  
+  const fb=document.getElementById('quizFeedback');
+  const fbIcon=document.getElementById('feedbackIcon');
+  const fbTitle=document.getElementById('feedbackTitle');
+  const fbText=document.getElementById('feedbackText');
+  
+  if(idx===q.a){
+    correctAnswers++;
+    score+=15;
+    options[idx].classList.add('correct');
+    sfxCorrect();
+    fbIcon.textContent='✅';fbTitle.textContent='إجابة صحيحة! +15 نقطة';
+    fbTitle.style.color='#5cd67e';
+  } else {
+    options[idx].classList.add('wrong');
+    options[q.a].classList.add('correct');
+    sfxWrong();
+    fbIcon.textContent='❌';fbTitle.textContent='إجابة خاطئة';
+    fbTitle.style.color='#ff8a7a';
+  }
+  fbText.textContent=q.explain;
+  document.getElementById('quizScore').textContent=score;
+  document.getElementById('quizProgress').style.width=((currentQuiz+1)/quiz.length*100)+'%';
+  fb.classList.remove('hidden');
+  
+  const nextBtn=document.getElementById('nextQuestionBtn');
+  if(currentQuiz===quiz.length-1){
+    nextBtn.textContent='عرض النتيجة ✦';
+  } else {
+    nextBtn.textContent='السؤال التالي ←';
+  }
+}
+
+function nextQuestion(){
+  sfxClick();
+  if(currentQuiz<quiz.length-1){
+    currentQuiz++;renderQuiz();
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+  sfxFinish();
+  const total=quiz.length;
+  const pct=Math.round((correctAnswers/total)*100);
+  document.getElementById('finalScore').textContent=score;
+  document.getElementById('correctCount').textContent=toArabic(correctAnswers);
+  document.getElementById('totalCount').textContent=toArabic(total);
+  document.getElementById('percentage').textContent=pct+'%';
+  
+  let emoji,title,msg;
+  if(pct===100){emoji='🏆';title='ممتاز! أنت مؤرخ مغربي';msg='لقد أتقنت الدرس بشكل كامل. معلوماتك عن الضغط الاستعماري والحماية سنة 1912م متينة جداً. تهانينا!';}
+  else if(pct>=80){emoji='🥇';title='رائع جداً!';msg='نتيجة ممتازة تدل على فهمك العميق للدرس. راجع الأسئلة الخاطئة فقط لتكتمل صورتك التاريخية.';}
+  else if(pct>=60){emoji='🥈';title='جيد، يمكنك التحسن';msg='لديك أساس جيد، لكن بعض المحطات تحتاج إلى مراجعة. عد إلى الدرس وركّز على التواريخ والشخصيات.';}
+  else if(pct>=40){emoji='🥉';title='تحتاج إلى مراجعة';msg='لا بأس، التاريخ يحتاج إلى تكرار. راجع الدرس بتمعّن ثم أعد المحاولة، ستحسّن نتيجتك بالتأكيد.';}
+  else {emoji='📚';title='لا تستسلم!';msg='كل بداية صعبة. اقرأ الدرس من جديد بتركيز، فهذا الموضوع مهم لفهم تاريخ المغرب الحديث.';}
+  
+  document.getElementById('resultEmoji').textContent=emoji;
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultMessage').textContent=msg;
+  showScreen('screen-result');
+}
+
+function restartGame(){
+  sfxClick();
+  currentLesson=0;currentQuiz=0;score=0;correctAnswers=0;answered=false;
+  showScreen('screen-start');
+}
+
+function reviewLesson(){
+  sfxClick();
+  currentLesson=0;
+  renderLesson();
+  showScreen('screen-lesson');
+}
+
+function confirmExit(){
+  if(confirm('هل تريد الخروج من الاختبار؟ ستفقد تقدمك الحالي.')){
+    sfxClick();
+    showScreen('screen-start');
+  }
+}
+
+// ============ ARABIC NUMBERS ============
+function toArabic(n){
+  const map=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(n).split('').map(d=>map[+d]||d).join('');
+}
+
+// Start audio on first interaction
+document.addEventListener('click',()=>{initAudio();},{once:true});
+</script>
+</body>
+</html>
